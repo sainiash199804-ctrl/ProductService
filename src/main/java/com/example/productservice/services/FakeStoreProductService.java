@@ -6,6 +6,7 @@ import com.example.productservice.models.Product;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -18,7 +19,7 @@ public class FakeStoreProductService implements ProductService {
     
     @Override
     public Product getSingleProduct(Long productId){
-       FakeStoreProductDto fakeStoreProductDto = RestTemplate.getForObject(
+       FakeStoreProductDto fakeStoreProductDto = restTemplate.getForObject(
                 "https://fakestoreapi.com/products" + productId, FakeStoreProductDto.class
         );
         return new Product();
@@ -30,8 +31,15 @@ public class FakeStoreProductService implements ProductService {
 
     @Override
     public List<Product> getAllProducts(){
-        RestTemplate restTemplate = new RestTemplate();
-        return null;
+        List<FakeStoreProductDto> fakeStoreProductDtos = List.of(restTemplate.getForObject(
+                "https://fakestoreapi.com/products", FakeStoreProductDto[].class
+        ));
+        List<Product> products = new ArrayList<>();
+        for (FakeStoreProductDto fakeStoreProductDto : fakeStoreProductDtos) {
+            products.add(convertFakeStoreProductDtoToFakeStoreProduct(fakeStoreProductDto));
+        }
+        List<Product> Product = List.of();
+        return Product;
     }
 
     private Product convertFakeStoreProductDtoToFakeStoreProduct(FakeStoreProductDto fakeStoreProductDto){
