@@ -4,15 +4,20 @@ import com.example.productservice.models.Product;
 
 import java.util.List;
 
-public abstract class ProductService {
+public interface ProductService {
 //    Product getSingleProduct(Long ProductId);
 //
 //    List<Product> getProductList();
 
-    public abstract Product getSingleProduct(Long id);
+     Product getSingleProduct(Long id);
 
-    public abstract List<Product> getAllProducts();
+         List<Product> getAllProducts();
 
+           Product updateProduct(Long  id, Product product);
+           Product replaceProduct(Long id, Product product);
+              void deleteProduct(Long productId);
+
+    Product getProductById(Long id);
 //    public Product getProductById(Long id) {
 //        return null;
 //    }

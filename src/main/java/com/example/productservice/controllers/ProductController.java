@@ -2,32 +2,57 @@ package com.example.productservice.controllers;
 
 
 import com.example.productservice.models.Product;
-import com.example.productservice.services.FakeStoreProductService;
 import com.example.productservice.services.ProductService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @RequestMapping("/products")
 public class ProductController {
-//    private FakeStoreProductService fakeStoreProductService;
-    private ProductService productService;
+    private final ProductService productService;
 
     public ProductController(ProductService productService){
         this.productService = productService;
     }
 
-    @GetMapping("/{id1}")
-    public Product getProductById(@PathVariable("id") Long id){
-      return productService.getProductById(id);
+    @GetMapping("/{id}")
+    public ResponseEntity<Product> getProductById(@PathVariable("id") Long id){
+//        ResponseEntity<Product> responseEntity = null;
+//        try{
+//            Product product = productService.getProductById(id);
+//            if(product != null){
+//                responseEntity = new ResponseEntity<>(product, HttpStatus.OK);
+//            } else {
+//                responseEntity = new ResponseEntity<>(HttpStatus.NOT_FOUND);
+//            }
+//        } catch (Exception e){
+//            responseEntity = new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+//        }
+//        throw new ArithmeticException("This is a test exception");
+        ResponseEntity<Product> responseEntity = new ResponseEntity<>(productService.getProductById(id), HttpStatus.OK);
+        return responseEntity;
     }
 
+    @DeleteMapping("/{id}")
+    public void deleteProduct(@PathVariable("id") Long productId){
+        productService.deleteProduct(productId);
+    }
+
+    @PatchMapping("/{id}")
+    public Product productUpdate(@PathVariable("id") Long id, @RequestBody Product product){
+        return productService.updateProduct(id, product);
+    }
+
+    @PutMapping("/{id}")
+    public Product replaceProduct(@PathVariable("id") Long id, @RequestBody Product product){
+        return productService.replaceProduct(id, product);
+    }
+
+    @GetMapping
     public List<Product> getAllProducts(){
-        return new ArrayList<>();
+        return productService.getAllProducts();
     }
 }
