@@ -17,4 +17,15 @@ public class Product extends BaseModel {
     @ManyToOne
     private Category category;
 
+    public Object getDescription() {
+        return null;
+    }
+
+    public Category getName() {
+        return null;
+    }
+
+    public void setDescription(Object description) {
+        
+    }
 }

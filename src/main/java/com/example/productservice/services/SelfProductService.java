@@ -38,7 +38,23 @@ public class SelfProductService implements ProductService {
 
     @Override
     public Product updateProduct(Long id, Product product) {
-        return productRepository.save(product);
+//        return productRepository.save(product);
+        Optional<Product> optionalProduct = productRepository.findById(id);
+        if(optionalProduct.isEmpty()){
+            throw new RuntimeException("Product not found");
+        }
+
+        if (optionalProduct.isPresent()) {
+            Product existingProduct = optionalProduct.get();
+            // Update the existing product with the new values
+            existingProduct.setTitle(product.getTitle());
+            existingProduct.setCategory(product.getCategory());
+            existingProduct.setDescription(product.getDescription());
+            existingProduct.setPrice(product.getPrice());
+            existingProduct.setCategory(product.getCategory());
+            return productRepository.save(existingProduct);
+        }
+        return null;
     }
 
     @Override

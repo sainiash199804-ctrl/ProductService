@@ -1,7 +1,9 @@
 package com.example.productservice.repositories;
 
 import com.example.productservice.models.Product;
+import com.example.productservice.projections.ProductWithIdandTitle;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -20,4 +22,7 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
     Optional<Product> findById(long id);
 
     List<Product> findAll();
+
+    @Query( " select p.id as id, p.title as title from Product p where p.id = 1 and p.title = 'Product 1' ")
+    List<ProductWithIdandTitle> randomSearchMethod();
 }
