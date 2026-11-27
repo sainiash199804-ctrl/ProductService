@@ -1,6 +1,7 @@
 package com.example.productservice.models;
 
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -14,18 +15,8 @@ public class Product extends BaseModel {
     private String title;
 //    private long id;
     private double price;
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.PERSIST)
     private Category category;
+    
 
-    public Object getDescription() {
-        return null;
-    }
-
-    public Category getName() {
-        return null;
-    }
-
-    public void setDescription(Object description) {
-        
-    }
 }

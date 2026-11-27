@@ -75,7 +75,17 @@ public class SelfProductService implements ProductService {
     @Override
     public Product addNewProduct(Product product) {
         Category category = product.getCategory();
-        if (false){
+//        if (false){
+//            categoryRepository.save(category);
+//        } else {
+//            Optional<Category> optionalCategory = categoryRepository.findById(category.getId());
+//            if (optionalCategory.isPresent()){
+//                product.setCategory(optionalCategory.get());
+//            } else {
+//                categoryRepository.save(category);
+//            }
+//        }
+        if (category.getId() == null){
             categoryRepository.save(category);
         } else {
             Optional<Category> optionalCategory = categoryRepository.findById(category.getId());
@@ -85,6 +95,7 @@ public class SelfProductService implements ProductService {
                 categoryRepository.save(category);
             }
         }
+
         return productRepository.save(product);
     }
 }

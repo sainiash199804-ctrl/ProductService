@@ -19,4 +19,21 @@ public class BaseModel {
     private long id;
     private Date createdAt;
     private Date updatedAt;
+
+
+
+
+    public Object getDescription() {
+        return null;
+    }
+
+    public Category getName() {
+        return null;
+    }
+
+    public void setDescription(Object description) {
+
+    }
 }
+
+
