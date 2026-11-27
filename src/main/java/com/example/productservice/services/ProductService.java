@@ -18,6 +18,8 @@ public interface ProductService {
               void deleteProduct(Long productId);
 
     Product getProductById(Long id);
+
+    Product addNewProduct(Product product);
 //    public Product getProductById(Long id) {
 //        return null;
 //    }

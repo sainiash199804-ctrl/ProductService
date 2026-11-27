@@ -3,6 +3,7 @@ package com.example.productservice.services;
 import com.example.productservice.dtos.FakeStoreProductDto;
 import com.example.productservice.models.Category;
 import com.example.productservice.models.Product;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpMessageConverterExtractor;
 import org.springframework.web.client.RequestCallback;
@@ -11,7 +12,7 @@ import org.springframework.web.client.RestTemplate;
 import java.util.ArrayList;
 import java.util.List;
 
-@Service
+@Service("fakestoreProductService")
 public class FakeStoreProductService implements ProductService {
     
     private RestTemplate restTemplate;
@@ -68,6 +69,11 @@ public class FakeStoreProductService implements ProductService {
     @Override
     public Product getProductById(Long id) {
         return null;
+    }
+
+    @Override
+    public Product addNewProduct(Product product) {
+        return restTemplate.postForObject("https://fakestoreapi.com/products", product, Product.class);
     }
 
     private Product convertFakeStoreProductDtoToFakeStoreProduct(FakeStoreProductDto fakeStoreProductDto){

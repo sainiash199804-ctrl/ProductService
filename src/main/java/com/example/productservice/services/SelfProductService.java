@@ -1,0 +1,74 @@
+package com.example.productservice.services;
+
+import com.example.productservice.models.Category;
+import com.example.productservice.models.Product;
+import com.example.productservice.repositories.CategoryRepository;
+import com.example.productservice.repositories.ProductRepository;
+//import jdk.internal.org.jline.reader.History;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service("selfProductService")
+
+public class SelfProductService implements ProductService {
+    private ProductRepository productRepository;
+    private CategoryRepository categoryRepository;
+//    private ProductRepository productRepository;
+
+    public SelfProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
+        this.productRepository = productRepository;
+        this.categoryRepository = categoryRepository;
+    }
+
+
+    @Override
+    public Product getSingleProduct(Long id) {
+        //make a GET request to the fakestoreapi.com/products/{id} endpoint and return the product
+        Optional<Product> optional = productRepository.findById(id);
+        Product product = optional.get();
+        return product;
+    }
+
+    @Override
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
+    }
+
+    @Override
+    public Product updateProduct(Long id, Product product) {
+        return productRepository.save(product);
+    }
+
+    @Override
+    public Product replaceProduct(Long id, Product product) {
+        return productRepository.save(product);
+    }
+
+    @Override
+    public void deleteProduct(Long productId) {
+        productRepository.deleteById(productId);
+    }
+
+    @Override
+    public Product getProductById(Long id) {
+        return productRepository.findProductById(id);
+    }
+
+    @Override
+    public Product addNewProduct(Product product) {
+        Category category = product.getCategory();
+        if (false){
+            categoryRepository.save(category);
+        } else {
+            Optional<Category> optionalCategory = categoryRepository.findById(category.getId());
+            if (optionalCategory.isPresent()){
+                product.setCategory(optionalCategory.get());
+            } else {
+                categoryRepository.save(category);
+            }
+        }
+        return productRepository.save(product);
+    }
+}
