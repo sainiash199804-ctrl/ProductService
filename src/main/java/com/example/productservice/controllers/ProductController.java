@@ -3,6 +3,7 @@ package com.example.productservice.controllers;
 
 import com.example.productservice.models.Product;
 import com.example.productservice.services.ProductService;
+import org.hibernate.query.Page;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,8 +54,8 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> getAllProducts(){
-        return productService.getAllProducts();
+    public Page<Product> getAllProducts(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size){
+        return (Page<Product>) productService.getAllProducts(page, size);
     }
 
     @PostMapping

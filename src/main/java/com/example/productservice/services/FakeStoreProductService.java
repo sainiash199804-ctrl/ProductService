@@ -3,7 +3,6 @@ package com.example.productservice.services;
 import com.example.productservice.dtos.FakeStoreProductDto;
 import com.example.productservice.models.Category;
 import com.example.productservice.models.Product;
-import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpMessageConverterExtractor;
 import org.springframework.web.client.RequestCallback;
@@ -34,7 +33,7 @@ public class FakeStoreProductService implements ProductService {
 
 
     @Override
-    public List<Product> getAllProducts(){
+    public List<Product> getAllProducts(int page, int size) {
         List<FakeStoreProductDto> fakeStoreProductDtos = List.of(restTemplate.getForObject(
                 "https://fakestoreapi.com/products", FakeStoreProductDto[].class
         ));

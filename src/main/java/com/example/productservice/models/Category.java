@@ -16,10 +16,10 @@ public class Category extends BaseModel{
 //    private long id;
     private String name;
     private String description;
-    @OneToMany(mappedBy = "category", fetch = FetchType.EAGER)
-    private List<Product> products;
+//    @OneToMany(mappedBy = "category")
+//    private List<Product> products;
 
-    public void toString(Object o) {
-        
-    }
+//    public void toString(Object o) {
+//
+//    }
 }

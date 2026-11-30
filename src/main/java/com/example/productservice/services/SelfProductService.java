@@ -5,6 +5,9 @@ import com.example.productservice.models.Product;
 import com.example.productservice.repositories.CategoryRepository;
 import com.example.productservice.repositories.ProductRepository;
 //import jdk.internal.org.jline.reader.History;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,13 +16,15 @@ import java.util.Optional;
 @Service("selfProductService")
 
 public class SelfProductService implements ProductService {
+    private final com.example.productservice.services.PageRequest PageRequest;
     private ProductRepository productRepository;
     private CategoryRepository categoryRepository;
 //    private ProductRepository productRepository;
 
-    public SelfProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
+    public SelfProductService(ProductRepository productRepository, CategoryRepository categoryRepository, com.example.productservice.services.PageRequest PageRequest) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
+        this.PageRequest = PageRequest;
     }
 
 
@@ -31,10 +36,18 @@ public class SelfProductService implements ProductService {
         return product;
     }
 
+
+
+//    @Override
+//    public List<Product> getAllProducts(int page, int size) {
+//        Page<Product> productPage = productRepository.findAll(new PageRequest(page, size));
+//        return productPage.getContent();
+//    }
+
     @Override
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
-    }
+    public List<Product> getAllProducts(int page, int size) {
+        Page<Product> products = productRepository.findAll(Pageable.ofSize(size).withPage(page));
+        return products.getContent();   }
 
     @Override
     public Product updateProduct(Long id, Product product) {
