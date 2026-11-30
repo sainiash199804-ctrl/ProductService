@@ -13,7 +13,11 @@ public interface ProductService {
 
          List<Product> getAllProducts();
 
-    List<Product> getAllProducts(int page, int size);
+    List<Product> getAllProducts(String tokenValue);
+
+    Product replaceProduct(Long id, Product product);
+
+    void deleteProduct(Long productId);
 
     Product updateProduct(Long  id, Product product);
            Product replaceProduct(Long id, Product product);
