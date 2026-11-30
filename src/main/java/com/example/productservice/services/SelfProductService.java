@@ -8,6 +8,7 @@ import com.example.productservice.repositories.ProductRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -46,7 +47,11 @@ public class SelfProductService implements ProductService {
 
     @Override
     public List<Product> getAllProducts(int page, int size) {
-        Page<Product> products = productRepository.findAll(Pageable.ofSize(size).withPage(page));
+
+        Sort sort = Sort.by(Sort.Direction.ASC, "id");
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<Product> products = productRepository.findAll(pageable);
         return products.getContent();   }
 
     @Override
@@ -98,7 +103,7 @@ public class SelfProductService implements ProductService {
 //                categoryRepository.save(category);
 //            }
 //        }
-        if (category.getId() == null){
+        if (category.getId() == null) {
             categoryRepository.save(category);
         } else {
             Optional<Category> optionalCategory = categoryRepository.findById(category.getId());
