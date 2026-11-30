@@ -37,6 +37,10 @@ public class SelfProductService implements ProductService {
         return product;
     }
 
+    @Override
+    public List<Product> getAllProducts() {
+        return List.of();
+    }
 
 
 //    @Override
@@ -103,7 +107,7 @@ public class SelfProductService implements ProductService {
 //                categoryRepository.save(category);
 //            }
 //        }
-        if (category.getId() == null) {
+        if (false) {
             categoryRepository.save(category);
         } else {
             Optional<Category> optionalCategory = categoryRepository.findById(category.getId());

@@ -16,6 +16,10 @@ public class Category extends BaseModel{
 //    private long id;
     private String name;
     private String description;
+
+    public void toString(Object o) {
+        
+    }
 //    @OneToMany(mappedBy = "category")
 //    private List<Product> products;
 

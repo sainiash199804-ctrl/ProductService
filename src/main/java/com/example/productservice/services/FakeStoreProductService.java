@@ -3,6 +3,7 @@ package com.example.productservice.services;
 import com.example.productservice.dtos.FakeStoreProductDto;
 import com.example.productservice.models.Category;
 import com.example.productservice.models.Product;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpMessageConverterExtractor;
 import org.springframework.web.client.RequestCallback;
@@ -15,17 +16,39 @@ import java.util.List;
 public class FakeStoreProductService implements ProductService {
     
     private RestTemplate restTemplate;
-    public FakeStoreProductService(RestTemplate restTemplate) {  
+    private RedisTemplate<String, Object> redisTemplate;
+    public FakeStoreProductService(RestTemplate restTemplate, RedisTemplate<String, Object> redisTemplate) {
         this.restTemplate = restTemplate;
+        this.redisTemplate = redisTemplate;
     }
 
+    Product p = (Product) redisTemplate.opsForHash().get("products", "1");
 
     @Override
     public Product getSingleProduct(Long productId){
+
+        Product p = (Product) redisTemplate.opsForHash().get("products", productId.toString());
+        if (p != null) {
+            return p;
+        }
        FakeStoreProductDto fakeStoreProductDto = restTemplate.getForObject(
                 "https://fakestoreapi.com/products" + productId, FakeStoreProductDto.class
         );
+        if(fakeStoreProductDto == null){
+            return new Product();
+        }
+        if(fakeStoreProductDto != null){
+            Product product = convertFakeStoreProductDtoToFakeStoreProduct(fakeStoreProductDto);
+            redisTemplate.opsForHash().put("products", productId.toString(), product);
+            return product;
+        }
+        redisTemplate.opsForHash().put("products", productId.toString(), null);
         return new Product();
+    }
+
+    @Override
+    public List<Product> getAllProducts() {
+        return List.of();
     }
 
     //convert fakestoreproduct into product
