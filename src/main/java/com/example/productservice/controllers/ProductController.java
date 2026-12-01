@@ -81,7 +81,7 @@ public class ProductController {
     }
 
 
-
-
-
+    public Product getSingleProduct(long l) {
+        return productService.getSingleProduct(l);
+    }
 }
